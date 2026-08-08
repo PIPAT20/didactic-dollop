@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N.R.W.S. - นครระยองวิทยาคม</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: 'hsl(330, 45%, 98%)',
+            foreground: '#3b2230',
+            'hero-sub': '#7a5f6b',
+            primary: '#ff5da2',
+          },
+          fontFamily: {
+            sans: ['"Geist Sans"', 'Prompt', 'sans-serif'],
+            general: ['"General Sans"', 'sans-serif'],
+          },
+          animation: {
+            marquee: 'marquee 20s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS & Fonts -->
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.0.1/index.min.css');
+    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap');
+
+    @font-face {
+      font-family: 'Playwrite NZ Basic';
+      src: url('./fonts/PlaywriteNZBasic-VariableFont_wght.ttf') format('truetype-variations'),
+           url('./fonts/PlaywriteNZBasic-Regular.ttf') format('truetype');
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .bg-clip-text.text-transparent {
+      font-family: 'Playwrite NZ Basic', 'Prompt', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(135deg, #fff7fb 0%, #ffeaf4 100%);
+      color: #3b2230;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .intro-logo {
+      position: fixed;
+      z-index: 60;
+      top: 50%;
+      left: 50%;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 30px 80px rgba(59, 34, 48, 0.24);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transform: translate(-50%, -50%) scale(0.18);
+      opacity: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      animation: intro-logo-pop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: top 0.9s ease-in-out, left 0.9s ease-in-out, width 0.9s ease-in-out, height 0.9s ease-in-out, transform 0.9s ease-in-out, opacity 0.6s ease;
+      overflow: hidden;
+    }
+
+    .intro-logo img {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 35px rgba(255, 93, 162, 0.24));
+    }
+
+    .intro-logo::after,
+    .liquid-glass::after,
+    .nav-link-pill::after {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 15%;
+      width: 160%;
+      height: 160%;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.16) 24%, rgba(255,255,255,0.00) 60%);
+      opacity: 0;
+      filter: blur(12px);
+      pointer-events: none;
+      transform: rotate(25deg);
+      animation: glass-sparkle 5.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    .nav-link-pill::after {
+      top: -20%;
+      left: -40%;
+      width: 220%;
+      height: 220%;
+      animation-delay: 1.2s;
+    }
+
+    .intro-logo::after {
+      top: -15%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes glass-sparkle {
+      0%, 100% {
+        opacity: 0;
+        transform: translate(-20%, -20%) rotate(25deg) scale(0.9);
+      }
+      20% {
+        opacity: 0.28;
+        transform: translate(10%, 5%) rotate(25deg) scale(1);
+      }
+      40% {
+        opacity: 0;
+        transform: translate(80%, 35%) rotate(25deg) scale(1.1);
+      }
+      60% {
+        opacity: 0.18;
+        transform: translate(40%, 15%) rotate(25deg) scale(1.05);
+      }
+      80% {
+        opacity: 0;
+        transform: translate(110%, 50%) rotate(25deg) scale(1.15);
+      }
+    }
+
+    @keyframes intro-logo-pop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.16);
+      }
+      40% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.6);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.32);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    /* final logo positioning is handled by JavaScript so it lands exactly on the navbar logo */
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fff7fb; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 93, 162, 0.28); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 93, 162, 0.45); }
+
+    /* Liquid Glass Utility */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.66);
+      background-blend-mode: normal;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 93, 162, 0.12);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.78), 0 10px 24px rgba(255, 145, 186, 0.16);
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+    }
+
+    .liquid-glass:hover {
+      transform: translateY(-5px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 16px 36px rgba(255, 145, 186, 0.22);
+      border: 1px solid rgba(255, 93, 162, 0.2);
+    }
+
+    /* Buttons */
+    .nav-link-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      gap: 0.5rem;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.22);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+      color: #5c384b;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(59,34,48,0.05), inset 0 1px 0 rgba(255,255,255,0.6);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 320ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease, background 220ms ease, border-color 220ms ease;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .nav-link-pill::before {
+      content: "";
+      position: absolute;
+      left: -30%;
+      top: -20%;
+      width: 40%;
+      height: 140%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(255,255,255,0.06));
+      transform: rotate(18deg) translateX(-60%);
+      filter: blur(4px);
+      opacity: 0.75;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      transition: transform 900ms cubic-bezier(.22,1,.36,1), opacity 260ms ease;
+    }
+
+    .nav-link-pill:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(255,93,162,0.18);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      box-shadow: 0 14px 36px rgba(59,34,48,0.09), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .nav-link-pill:hover::before {
+      transform: rotate(18deg) translateX(180%);
+      opacity: 0.95;
+    }
+
+    /* Dropdown panels that follow a pill button */
+    .nav-link-pill + div {
+      background: rgba(255,255,255,0.22) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255,93,162,0.08) !important;
+      box-shadow: 0 12px 30px rgba(59,34,48,0.06) !important;
+      color: #5c384b !important;
+      padding: 0.35rem 0 !important;
+    }
+
+    .nav-link-pill + div a { color: #5c384b !important; }
+
+    .btn-hero-secondary {
+      /* Glassmorphism base */
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      background-image: linear-gradient(135deg, rgba(255,93,162,0.18) 0%, rgba(255,126,182,0.12) 100%), linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.28);
+      color: white;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(59,34,48,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+      transition: transform 360ms cubic-bezier(.22,1,.36,1), box-shadow 260ms ease, background 260ms ease;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 9999px;
+    }
+
+    .btn-hero-secondary::before {
+      /* subtle inner highlight with sparkle motion */
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -30%;
+      width: 60%;
+      height: 220%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.76), rgba(255,255,255,0.08), rgba(255,255,255,0.76));
+      transform: rotate(25deg) translateX(-100%);
+      filter: blur(6px);
+      opacity: 0.95;
+      pointer-events: none;
+      transition: transform 900ms cubic-bezier(.22,1,.36,1), opacity 300ms ease;
+      mix-blend-mode: screen;
+      animation: button-glow 4.5s infinite ease-in-out;
+    }
+
+    .btn-hero-secondary::after {
+      /* subtle glass reflection at bottom */
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 18%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.00));
+      pointer-events: none;
+    }
+
+    @keyframes button-glow {
+      0%, 100% {
+        opacity: 0.92;
+        transform: rotate(25deg) translateX(-100%) scale(0.95);
+      }
+      40% {
+        opacity: 0.7;
+        transform: rotate(25deg) translateX(40%) scale(1.03);
+      }
+      70% {
+        opacity: 0.45;
+        transform: rotate(25deg) translateX(100%) scale(1.1);
+      }
+    }
+
+    .btn-hero-secondary:hover::before {
+      transform: rotate(25deg) translateX(160%);
+      opacity: 0.95;
+    }
+
+    .btn-hero-secondary:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 46px rgba(59,34,48,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+      border-color: rgba(255,255,255,0.34);
+      background-image: linear-gradient(135deg, rgba(255,93,162,0.22) 0%, rgba(255,126,182,0.14) 100%), linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    }
+
+    .nav-glass {
+      background: rgba(255, 248, 251, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 93, 162, 0.12);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    
+    /* Page Loader */
+    #page-loader {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #fff7fb 0%, #ffeaf4 100%); z-index: 9999;
+      display: flex; justify-content: center; align-items: center;
+      transition: opacity 0.8s ease-out, visibility 0.8s;
+    }
+    .loader-ring {
+      width: 56px; height: 56px; border: 3px solid rgba(255, 93, 162, 0.14);
+      border-top-color: #ff5da2; border-right-color: #ff9dc9; border-radius: 9999px;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Page Fade transition สำหรับระบบ SPA */
+    .page-section {
+      animation: fadeIn 0.4s ease-in-out;
+      width: 100%;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Timeline Styling (สำหรับหน้าประวัติ) */
+    .timeline-dot {
+      width: 16px; height: 16px; background-color: white;
+      border: 4px solid #ff5da2; border-radius: 50%;
+      position: absolute; left: -9px; top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="intro-logo" id="intro-logo">
+    <img src="Logo/N.R.W.S Logo.png" alt="N.R.W.S Logo">
+  </div>
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="flex flex-col items-center gap-4">
+      <div class="loader-ring"></div>
+      <div class="text-4xl font-general text-transparent bg-clip-text animate-pulse" style="background-image: linear-gradient(to right, #ff5da2, #ff7eb6, #ffc0d8);">
+        N.R.W.S.
+      </div>
+      <div class="text-sm text-foreground/70 tracking-[0.3em] uppercase">Loading</div>
+    </div>
+  </div>
+
+  <!-- Navbar (Sticky) -->
+  <nav class="fixed top-0 w-full z-50 transition-all duration-300 nav-glass">
+    <div class="w-full py-4 px-8 flex flex-row items-center justify-between max-w-7xl mx-auto">
+      <!-- Left: Logo -->
+      <a href="#home" class="flex items-center gap-3 cursor-pointer group">
+        <div id="navbar-logo-target" class="w-10 h-10 rounded-full overflow-hidden bg-background flex items-center justify-center">
+          <img src="Logo/N.R.W.S Logo.png" alt="N.R.W.S Logo" class="w-full h-full object-contain">
+        </div>
+        <span class="font-general font-semibold tracking-wide hidden sm:block">N.R.W.S.</span>
+      </a>
+
+      <!-- Center: Nav Items Dropdown -->
+      <div class="hidden md:flex items-center gap-3">
+        
+        <!-- เกี่ยวกับเรา -->
+        <div class="relative group">
+          <button class="nav-link-pill text-[#5c384b] hover:text-pink-600 text-sm font-medium flex items-center gap-1">
+            เกี่ยวกับเรา
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-48 bg-white/95 backdrop-blur-md border border-pink-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+            <div class="py-2 flex flex-col">
+              <a href="#history" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">ประวัติโรงเรียน</a>
+              <a href="#vision" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">วิสัยทัศน์และพันธกิจ</a>
+              <a href="#vision" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">อัตลักษณ์และเอกลักษณ์</a>
+              <a href="#404" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">ทำเนียบผู้บริหาร</a>
+              <a href="#404" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">คณะครู</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- วิชาการ -->
+        <div class="relative group">
+          <button class="nav-link-pill text-[#5c384b] hover:text-pink-600 text-sm font-medium flex items-center gap-1">
+            วิชาการ
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-48 bg-white/95 backdrop-blur-md border border-pink-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+            <div class="py-2 flex flex-col">
+              <a href="#home" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">หลักสูตรที่เปิดสอน</a>
+              <a href="#404" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">กลุ่มสาระการเรียนรู้</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ข่าวสาร -->
+        <div class="relative group">
+          <button class="nav-link-pill text-[#5c384b] hover:text-pink-600 text-sm font-medium flex items-center gap-1">
+            ข่าวสาร
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-48 bg-white/95 backdrop-blur-md border border-pink-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+            <div class="py-2 flex flex-col">
+              <a href="#home" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">ข่าวประชาสัมพันธ์</a>
+              <a href="#home" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">กิจกรรมโรงเรียน</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- บริการ E-Service -->
+        <div class="relative group">
+          <button class="nav-link-pill text-[#5c384b] hover:text-pink-600 text-sm font-medium flex items-center gap-1">
+            บริการ E-Service
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-48 bg-white/95 backdrop-blur-md border border-pink-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 overflow-hidden">
+            <div class="py-2 flex flex-col">
+              <a href="#404" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">Student Portal</a>
+              <a href="#404" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">Teacher Portal</a>
+              <a href="#404" class="px-4 py-2 text-sm text-[#5c384b] hover:bg-pink-50 hover:text-pink-600 transition-colors">Parent Portal</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ติดต่อเรา แกล้งลิ้งก์ไปหน้า 404 -->
+        <a href="#404" class="nav-link-pill text-[#5c384b] hover:text-pink-600 text-sm font-medium">ติดต่อเรา</a>
+      </div>
+
+      <!-- Right: Action Button -->
+      <div>
+        <a href="#home" class="btn-hero-secondary rounded-full px-5 py-2 text-white text-sm font-medium inline-block">
+          ระบบนักเรียน
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= SPA CONTENT CONTAINER ================= -->
+  <main class="flex-grow w-full flex flex-col bg-background text-foreground overflow-hidden relative">
+
+    <!-- ================= PAGE: HOME (หน้าแรกสุดสวยของคุณ) ================= -->
+    <div id="page-home" class="page-section">
+      <!-- HERO SECTION -->
+      <section class="relative min-h-screen flex flex-col pt-20">
+        <!-- Background Video Wrapper -->
+        <div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+          <video
+            src="img/WELCOME (5).mp4"
+            muted
+            autoplay
+            playsinline
+            class="absolute inset-0 w-full h-full object-cover"
+          ></video>
+        </div>
+
+        <div class="relative z-10 flex flex-col min-h-[calc(100vh-80px)] w-full overflow-visible">
+          <!-- Logo Marquee (Core Values) -->
+          <div class="w-full max-w-6xl mx-auto pb-6 mt-4 flex flex-col md:flex-row items-center gap-8 z-10 px-8 reveal active">
+            <p class="text-foreground/50 text-sm whitespace-nowrap text-center md:text-left leading-tight">
+               <br> 
+            </p>
+            <div class="flex-1 overflow-hidden w-full relative" style="mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+              <div id="marquee-track" class="flex w-max animate-marquee gap-12 items-center">
+                <!-- JS Injected -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero content -->
+          <div class="relative flex-1 flex flex-col items-center justify-center w-full px-4 overflow-visible reveal active">
+            <!-- decorative pink glow removed to show original background colors -->
+            <h1 class="text-[70px] md:text-[120px] lg:text-[180px] font-bold leading-[1.05] tracking-[-0.024em] font-general text-center whitespace-nowrap">
+              <span class="text-foreground"></span><span class="bg-clip-text text-transparent" style="background-image: linear-gradient(to right, #ff5da2, #ff7eb6, #ffc0d8);"></span>
+            </h1>
+            <p class="text-hero-sub text-xl md:text-2xl leading-relaxed max-w-2xl mt-[15px] opacity-90 text-center font-light">
+              <br class="hidden sm:block">
+              <span class="text-base text-foreground/60"></span>
+            </p>
+            <div class="flex gap-4 mt-[35px]">
+              <a href="#home" class="btn-hero-secondary text-white rounded-full px-8 py-4 text-lg font-semibold flex items-center gap-2 cursor-pointer">
+                รับชมวีดีโอแนะนำโรงเรียน
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAMS -->
+      <section class="relative py-24 px-6 md:px-12 max-w-7xl mx-auto w-full z-10">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-sm font-semibold text-pink-500 tracking-widest uppercase mb-3">Academic Programs</h2>
+          <h3 class="text-4xl md:text-5xl font-general font-bold text-[#3b2230]">หลักสูตรที่เปิดสอน</h3>
+          <p class="text-[#6f5162] mt-4 max-w-2xl mx-auto">มุ่งเน้นการพัฒนาศักยภาพผู้เรียนตามความถนัด ด้วยหลักสูตรที่ได้มาตรฐานสากล</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="liquid-glass p-8 flex flex-col h-full reveal" style="transition-delay: 100ms;">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-400/20 flex items-center justify-center mb-6 border border-pink-400/30">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5da2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            </div>
+            <h4 class="text-2xl font-semibold mb-3 text-[#3b2230]">วิทย์-คณิต (สสวท.)</h4>
+            <p class="text-foreground/70 leading-relaxed flex-1">หลักสูตรห้องเรียนพิเศษวิทยาศาสตร์ คณิตศาสตร์ เทคโนโลยี และสิ่งแวดล้อม เน้นการทดลองและนวัตกรรม</p>
+          </div>
+
+          <div class="liquid-glass p-8 flex flex-col h-full reveal" style="transition-delay: 200ms;">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-pink-400/20 flex items-center justify-center mb-6 border border-rose-400/30">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5da2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            </div>
+            <h4 class="text-2xl font-semibold mb-3 text-[#3b2230]">โครงการสองภาษา (EIT)</h4>
+            <p class="text-foreground/70 leading-relaxed flex-1">English Integrated Teaching พัฒนาทักษะทางภาษาอังกฤษผ่านการบูรณาการในรายวิชาต่างๆ โดยครูเจ้าของภาษา</p>
+          </div>
+
+          <div class="liquid-glass p-8 flex flex-col h-full reveal" style="transition-delay: 300ms;">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-400/20 to-rose-300/20 flex items-center justify-center mb-6 border border-pink-300/30">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff7eb6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h4 class="text-2xl font-semibold mb-3 text-[#3b2230]">ห้องเรียนทั่วไป</h4>
+            <p class="text-foreground/70 leading-relaxed flex-1">หลักสูตรแกนกลางที่มุ่งเน้นการค้นพบตัวเอง ส่งเสริมทักษะชีวิต กีฬา ดนตรี และวิชาการที่หลากหลาย</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="relative py-24 px-6 md:px-12 w-full bg-white/70 z-10">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+            <div>
+              <h2 class="text-sm font-semibold text-pink-500 tracking-widest uppercase mb-3">Latest Updates</h2>
+              <h3 class="text-4xl md:text-5xl font-general font-bold text-foreground">ข่าวประชาสัมพันธ์</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="group block reveal">
+              <div class="liquid-glass overflow-hidden rounded-2xl h-full p-2">
+                <div class="h-48 rounded-xl bg-gray-800 w-full mb-4 overflow-hidden relative">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                  <div class="absolute bottom-3 left-4 z-20">
+                    <span class="bg-pink-500 text-white text-xs px-2 py-1 rounded-md font-medium">ประกาศ</span>
+                  </div>
+                  <img src="img/Gemini_Generated_Image_p9mswsp9mswsp9ms.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="News">
+                </div>
+                <div class="px-3 pb-4">
+                  <p class="text-xs text-foreground/50 mb-2 flex items-center gap-1">24 กรกฎาคม 2569</p>
+                  <h4 class="text-lg font-medium text-foreground mb-2 line-clamp-2">ประกาศรับสมัครนักเรียนใหม่ ประจำปีการศึกษา 2570</h4>
+                  <p class="text-sm text-foreground/60 line-clamp-2">โรงเรียนนครระยองวิทยาคมเปิดรับสมัครนักเรียนระดับชั้น ม.1 และ ม.4 ผ่านระบบออนไลน์...</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="group block reveal" style="transition-delay: 150ms;">
+              <div class="liquid-glass overflow-hidden rounded-2xl h-full p-2">
+                <div class="h-48 rounded-xl bg-gray-800 w-full mb-4 overflow-hidden relative">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                  <div class="absolute bottom-3 left-4 z-20">
+                    <span class="bg-rose-500 text-white text-xs px-2 py-1 rounded-md font-medium">กิจกรรม</span>
+                  </div>
+                  <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="News">
+                </div>
+                <div class="px-3 pb-4">
+                  <p class="text-xs text-foreground/50 mb-2 flex items-center gap-1">20 กรกฎาคม 2569</p>
+                  <h4 class="text-lg font-medium text-foreground mb-2 line-clamp-2">N.R.W.S. Open House เปิดโลกวิชาการ 2569</h4>
+                  <p class="text-sm text-foreground/60 line-clamp-2">ขอเชิญผู้ปกครองและนักเรียนที่สนใจ เข้าร่วมชมผลงานและนวัตกรรมของนักเรียน...</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="group block reveal" style="transition-delay: 300ms;">
+              <div class="liquid-glass overflow-hidden rounded-2xl h-full p-2">
+                <div class="h-48 rounded-xl bg-gray-800 w-full mb-4 overflow-hidden relative">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                  <div class="absolute bottom-3 left-4 z-20">
+                    <span class="bg-rose-500 text-white text-xs px-2 py-1 rounded-md font-medium">จัดซื้อจัดจ้าง</span>
+                  </div>
+                  <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="News">
+                </div>
+                <div class="px-3 pb-4">
+                  <p class="text-xs text-foreground/50 mb-2 flex items-center gap-1">15 กรกฎาคม 2569</p>
+                  <h4 class="text-lg font-medium text-foreground mb-2 line-clamp-2">ประกวดราคาซื้อหนังสือประจำปีด้วยวิธี e-bidding</h4>
+                  <p class="text-sm text-foreground/60 line-clamp-2">เอกสารประกวดราคาซื้อด้วยวิธีประกวดราคาอิเล็กทรอนิกส์ (e-bidding)...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="relative py-24 px-6 md:px-12 max-w-7xl mx-auto w-full z-10">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-300/30 blur-[120px] pointer-events-none -z-10 rounded-full"></div>
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-sm font-semibold text-pink-400 tracking-widest uppercase mb-3">Digital Services</h2>
+          <h3 class="text-4xl md:text-5xl font-general font-bold text-foreground">ระบบบริการสารสนเทศ</h3>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div class="liquid-glass group p-6 flex flex-col items-center justify-center text-center gap-4 reveal h-40 cursor-pointer">
+            <div class="text-pink-500 group-hover:scale-110 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            </div>
+            <span class="font-medium text-sm md:text-base group-hover:text-pink-500 text-foreground/80">ตรวจสอบสถานะ<br>นักเรียน</span>
+          </div>
+          <div class="liquid-glass group p-6 flex flex-col items-center justify-center text-center gap-4 reveal h-40 cursor-pointer" style="transition-delay: 100ms;">
+            <div class="text-pink-500 group-hover:scale-110 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <span class="font-medium text-sm md:text-base group-hover:text-pink-500 text-foreground/80">ยืนยันชำระเงิน<br>ค่าเทอม</span>
+          </div>
+          <div class="liquid-glass group p-6 flex flex-col items-center justify-center text-center gap-4 reveal h-40 cursor-pointer" style="transition-delay: 200ms;">
+            <div class="text-pink-500 group-hover:scale-110 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <span class="font-medium text-sm md:text-base group-hover:text-pink-500 text-foreground/80">ระบบทดสอบ<br>ออนไลน์ (O-NET)</span>
+          </div>
+          <div class="liquid-glass group p-6 flex flex-col items-center justify-center text-center gap-4 reveal h-40 cursor-pointer" style="transition-delay: 300ms;">
+            <div class="text-pink-500 group-hover:scale-110 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <span class="font-medium text-sm md:text-base group-hover:text-pink-500 text-foreground/80">ดาวน์โหลด<br>เอกสารต่างๆ</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE: HISTORY (หน้าย่อย ประวัติโรงเรียน) ================= -->
+    <section id="page-history" class="page-section hidden pt-32 px-6 pb-20 max-w-4xl mx-auto w-full">
+      <h3 class="text-sm font-semibold text-pink-500 mb-1">ประวัติโรงเรียน</h3>
+      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-[#3b2230]">เส้นทางเกือบ 5 ทศวรรษของนครระยองวิทยาคม</h2>
+      
+      <div class="border-l-2 border-pink-200 ml-3 pl-8 py-2 space-y-10 relative">
+        <div class="relative">
+          <div class="timeline-dot"></div>
+          <h4 class="text-sm font-bold text-pink-500 flex items-center gap-2">พ.ศ. 2522</h4>
+          <h3 class="text-xl font-bold mt-1 text-foreground">ก่อตั้งโรงเรียน</h3>
+          <p class="text-gray-600 mt-2 text-sm leading-relaxed">โรงเรียนนครระยองวิทยาคมก่อตั้งขึ้นที่ดินของวัดโขดใต้ โดยความร่วมมือของชุมชนและวัด เพื่อขยายโอกาสทางการศึกษาแก่เยาวชนในพื้นที่</p>
+        </div>
+        <div class="relative">
+          <div class="timeline-dot"></div>
+          <h4 class="text-sm font-bold text-pink-500 flex items-center gap-2">พ.ศ. 2538</h4>
+          <h3 class="text-xl font-bold mt-1 text-foreground">ขยายระดับชั้นมัธยมปลาย</h3>
+          <p class="text-gray-600 mt-2 text-sm leading-relaxed">เปิดสอนระดับมัธยมศึกษาตอนปลาย เป็นครั้งแรก พร้อมจัดตั้งห้องการเรียนวิทยาศาสตร์-คณิตศาสตร์</p>
+        </div>
+        <div class="relative">
+          <div class="timeline-dot"></div>
+          <h4 class="text-sm font-bold text-pink-500 flex items-center gap-2">พ.ศ. 2551</h4>
+          <h3 class="text-xl font-bold mt-1 text-foreground">ยกระดับสู่โรงเรียนมาตรฐานสากล</h3>
+          <p class="text-gray-600 mt-2 text-sm leading-relaxed">ได้รับคัดเลือกเข้าร่วมโครงการโรงเรียนมาตรฐานสากล พัฒนาหลักสูตรและอาคารเรียนเพิ่มเติม</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE: VISION (หน้าย่อย วิสัยทัศน์) ================= -->
+    <section id="page-vision" class="page-section hidden pt-32 px-6 pb-20 w-full">
+      <h3 class="text-sm font-semibold text-pink-500 mb-1 text-center">วิสัยทัศน์และพันธกิจ</h3>
+      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-center text-[#3b2230]">สิ่งที่เรายึดมั่น</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="liquid-glass p-8 bg-white/60 text-center">
+          <div class="w-12 h-12 mx-auto bg-pink-100 text-pink-500 rounded-full flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">วิสัยทัศน์</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">เป็นองค์กรแห่งการเรียนรู้ที่สร้างสรรค์ผู้เรียนให้เป็นผู้มีความรู้คู่คุณธรรม และมีทักษะชีวิตในศตวรรษที่ 21</p>
+        </div>
+        
+        <div class="liquid-glass p-8 bg-white/60 text-center border-pink-200">
+          <div class="w-12 h-12 mx-auto bg-pink-100 text-pink-500 rounded-full flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">พันธกิจ</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">จัดการเรียนรู้เพื่อรองรับโครงการ EEC ส่งเสริมศักยภาพบุคลากรอย่างต่อเนื่อง และสร้างสภาพแวดล้อมที่ปลอดภัย</p>
+        </div>
+
+        <div class="liquid-glass p-8 bg-white/60 text-center">
+          <div class="w-12 h-12 mx-auto bg-pink-100 text-pink-500 rounded-full flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">อัตลักษณ์</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">"ลูก น.ร.ว. มารยาทงาม ก้าวล้ำวิชาการ สืบสานภูมิปัญญาท้องถิ่น" หล่อหลอมนักเรียนให้เป็นผู้มีวินัย</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE: 404 (หน้าย่อย 404 ไม่พบหน้า) ================= -->
+    <section id="page-404" class="page-section hidden pt-32 px-6 pb-20 text-center w-full">
+      <h1 class="text-[100px] font-bold text-transparent bg-clip-text" style="background-image: linear-gradient(to right, #ff5da2, #ff7eb6);">404</h1>
+      <h2 class="text-3xl font-bold text-[#3b2230] mt-4">ไม่พบหน้าที่คุณค้นหา</h2>
+      <p class="text-gray-500 mt-2 max-w-md mx-auto">หน้าอาจถูกย้าย ลบ หรือไม่เคยมีอยู่ ลองกลับไปหน้าแรกเพื่อค้นหาข่าวสารหรือข้อมูลที่ต้องการใหม่นะครับ</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <button onclick="window.location.hash='#home'" class="btn-hero-secondary px-6 py-2 rounded-full text-white font-medium text-sm shadow-lg shadow-pink-500/30">กลับหน้าแรก</button>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER (กลับมาใช้งานโค้ดดั้งเดิมเต็มรูปแบบ) ================= -->
+    <footer class="border-t border-pink-200/70 bg-white/80 mt-12 backdrop-blur-md relative z-10">
+      <div class="max-w-7xl mx-auto px-6 py-12 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          
+          <!-- Brand & Info -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-500 to-rose-300 p-[1px]">
+                <div class="w-full h-full bg-background rounded-full flex items-center justify-center font-general font-bold text-xs">
+                  <img src="Logo/N.R.W.S Logo.png" alt="N.R.W.S Logo">
+                </div>
+              </div>
+              <span class="font-general font-semibold text-lg">โรงเรียนนครระยองวิทยาคม</span>
+            </div>
+            <p class="text-sm text-foreground/60 leading-relaxed">
+              32 ซอย 5 ถนนราษฎร์บำรุง ตำบลเนินพระ<br>
+              อำเภอเมืองระยอง จังหวัดระยอง 21000
+            </p>
+            <p class="text-sm text-foreground/60 mt-4">
+              สังกัดกองการศึกษา เทศบาลนครระยอง
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-semibold mb-6 text-foreground">ลิงก์ด่วน</h4>
+            <ul class="space-y-3 text-sm text-foreground/60">
+              <li><a href="#history" class="hover:text-pink-500 transition-colors">ประวัติโรงเรียน</a></li>
+              <li><a href="#404" class="hover:text-pink-500 transition-colors">ระเบียบโรงเรียน & การแต่งกาย</a></li>
+              <li><a href="#404" class="hover:text-pink-500 transition-colors">โครงสร้างการบริหารบุคลากร</a></li>
+              <li><a href="#404" class="hover:text-pink-500 transition-colors">เครือข่ายผู้ปกครอง</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h4 class="font-semibold mb-6 text-foreground">ติดต่อเรา</h4>
+            <ul class="space-y-3 text-sm text-foreground/60">
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                โทรศัพท์: (รอข้อมูลเพิ่มเติม)
+              </li>
+              <li class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                อีเมล: contact@nrws.ac.th
+              </li>
+            </ul>
+            <div class="mt-6 flex gap-4">
+              <!-- Social Icons -->
+              <a href="#404" class="w-8 h-8 rounded-full bg-pink-500/10 flex items-center justify-center hover:bg-pink-500/20 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#404" class="w-8 h-8 rounded-full bg-pink-500/10 flex items-center justify-center hover:bg-pink-500/20 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="w-full h-[1px] bg-pink-200/70 mt-12 mb-6"></div>
+        <div class="flex flex-col md:flex-row justify-between items-center text-xs text-foreground/40 gap-4">
+          <p>&copy; 2026 โรงเรียนนครระยองวิทยาคม (วัดโขดใต้). All rights reserved.</p>
+          <div class="flex gap-4">
+            <a href="#404" class="hover:text-pink-500 transition-colors">นโยบายความเป็นส่วนตัว</a>
+            <a href="#404" class="hover:text-pink-500 transition-colors">เงื่อนไขการใช้งาน</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+  
+  <!-- ข้อความที่เหลือจากต้นฉบับ -->
+  <div>
+    <p class="hidden">จำนวนนักเรียนประจำปี</p>
+  </div>
+
+  <!-- ================= INTERACTION & SPA LOGIC ================= -->
+  <script>
+    // 1. Page Loader
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('page-loader');
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => { loader.style.display = 'none'; }, 800);
+      }, 500); 
+    });
+
+    // 2. Hero background uses an image; no video engine required
+    // 3. Marquee Generator
+    const values = ["คุณธรรม", "วิชาการดี", "มีวินัย", "EIT", "สสวท.", "วิถีพอเพียง", "นวัตกรรม"];
+    const doubleValues = [...values, ...values];
+    const marqueeTrack = document.getElementById('marquee-track');
+
+    if (marqueeTrack) {
+      doubleValues.forEach(name => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex items-center gap-3 opacity-90';
+        wrapper.innerHTML = `
+          <div class="liquid-glass w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-bold text-foreground/70">${name.charAt(0)}</div>
+          <span class="text-sm font-semibold text-foreground/70 tracking-wide">${name}</span>
+        `;
+        marqueeTrack.appendChild(wrapper);
+      });
+    }
+
+    // 4. Reveal Animations
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+
+    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('active');
+      });
+    }, revealOptions);
+
+    revealElements.forEach(el => revealOnScroll.observe(el));
+
+    // 5. SPA ROUTER LOGIC (ตัวจัดการการสลับหน้า)
+    function handleRouting() {
+      let hash = window.location.hash || '#home';
+      let validRouteFound = false;
+      
+      const pages = document.querySelectorAll('.page-section');
+      
+      pages.forEach(page => {
+        if ('#page-' + hash.substring(1) === '#' + page.id) {
+          page.classList.remove('hidden');
+          page.classList.add('block');
+          validRouteFound = true;
+        } else {
+          page.classList.add('hidden');
+          page.classList.remove('block');
+        }
+      });
+
+      if (!validRouteFound) {
+        document.getElementById('page-404').classList.remove('hidden');
+        document.getElementById('page-404').classList.add('block');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', handleRouting);
+    window.addEventListener('DOMContentLoaded', handleRouting);
+
+    window.addEventListener('load', () => {
+      const introLogo = document.getElementById('intro-logo');
+      const targetLogo = document.getElementById('navbar-logo-target');
+      if (!introLogo || !targetLogo) return;
+
+      const moveToTarget = () => {
+        const rect = targetLogo.getBoundingClientRect();
+        introLogo.style.top = `${rect.top + rect.height / 2}px`;
+        introLogo.style.left = `${rect.left + rect.width / 2}px`;
+        introLogo.style.width = `${rect.width}px`;
+        introLogo.style.height = `${rect.height}px`;
+        introLogo.style.transform = 'translate(-50%, -50%) scale(1)';
+      };
+
+      setTimeout(moveToTarget, 1200);
+      window.addEventListener('resize', moveToTarget);
+    });
+  </script>
+</body>
+</html>
